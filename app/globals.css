@@ -24,6 +24,7 @@ body {
   background: var(--white);
   color: var(--ink);
   font-family: var(--font-main), Arial, sans-serif;
+  overflow-x: hidden;
 }
 
 a {
@@ -60,6 +61,7 @@ img {
   background: rgba(10, 13, 17, 0.78);
   color: var(--white);
   backdrop-filter: blur(18px);
+  animation: headerDrop 0.7s ease both;
 }
 
 .brand {
@@ -99,6 +101,12 @@ img {
   justify-content: center;
   border-radius: 6px;
   font-weight: 800;
+  transition:
+    transform 0.22s ease,
+    background 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.22s ease;
 }
 
 .header-cta,
@@ -110,12 +118,22 @@ img {
 
 .button.primary:hover {
   background: var(--accent-dark);
+  box-shadow: 0 16px 34px rgba(216, 15, 37, 0.28);
+  transform: translateY(-2px);
 }
 
 .button.secondary {
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: var(--white);
   padding: 0 18px;
+}
+
+.button.secondary:hover,
+.header-cta:hover,
+.service-card a:hover,
+.contact-buttons a:hover,
+.rating-links a:hover {
+  transform: translateY(-2px);
 }
 
 .hero {
@@ -125,12 +143,37 @@ img {
   background-position: center;
   background-size: cover;
   color: var(--white);
+  animation: heroFade 1s ease both;
 }
 
 .hero-inner {
   width: min(1180px, calc(100% - 32px));
   margin: 0 auto;
   padding: 150px 0 64px;
+}
+
+.hero .eyebrow,
+.hero h1,
+.hero-copy,
+.hero-actions,
+.proof-row {
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero h1 {
+  animation-delay: 0.08s;
+}
+
+.hero-copy {
+  animation-delay: 0.16s;
+}
+
+.hero-actions {
+  animation-delay: 0.24s;
+}
+
+.proof-row {
+  animation-delay: 0.34s;
 }
 
 .eyebrow {
@@ -205,6 +248,14 @@ h3 {
   text-align: center;
   font-weight: 800;
   backdrop-filter: blur(10px);
+  transition:
+    background 0.22s ease,
+    transform 0.22s ease;
+}
+
+.proof-row span:hover {
+  background: rgba(255, 255, 255, 0.17);
+  transform: translateY(-2px);
 }
 
 .stats-band {
@@ -219,6 +270,35 @@ h3 {
   border-right: 1px solid rgba(255, 255, 255, 0.1);
   text-align: center;
   font-size: clamp(20px, 3vw, 34px);
+  animation: fadeUp 0.75s ease both;
+}
+
+.stats-band strong:nth-child(2),
+.service-card:nth-child(2n),
+.why-item:nth-child(2n),
+.package-card:nth-child(2n),
+.project-card:nth-child(2n),
+blockquote:nth-child(2n),
+.step:nth-child(2n) {
+  animation-delay: 0.08s;
+}
+
+.stats-band strong:nth-child(3),
+.service-card:nth-child(3n),
+.why-item:nth-child(3n),
+.package-card:nth-child(3n),
+.project-card:nth-child(3n),
+blockquote:nth-child(3n),
+.step:nth-child(3n) {
+  animation-delay: 0.14s;
+}
+
+.stats-band strong:nth-child(4),
+.service-card:nth-child(4n),
+.why-item:nth-child(4n),
+.package-card:nth-child(4n),
+.step:nth-child(4n) {
+  animation-delay: 0.2s;
 }
 
 .section,
@@ -234,6 +314,7 @@ h3 {
 .section-head {
   max-width: 760px;
   margin-bottom: 34px;
+  animation: fadeUp 0.8s ease both;
 }
 
 .section-head p:not(.eyebrow),
@@ -261,11 +342,33 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--white);
+  animation: fadeUp 0.7s ease both;
+  transition:
+    transform 0.26s ease,
+    box-shadow 0.26s ease,
+    border-color 0.26s ease;
+}
+
+.service-card:hover,
+.project-card:hover,
+.package-card:hover,
+.simple-card:hover,
+.article-card:hover {
+  border-color: rgba(216, 15, 37, 0.22);
+  box-shadow: 0 24px 55px rgba(10, 13, 17, 0.1);
+  transform: translateY(-5px);
 }
 
 .service-card img,
 .project-card img {
   height: 100%;
+  transition: transform 0.8s ease;
+}
+
+.service-card:hover img,
+.project-card:hover img,
+.simple-card:hover img {
+  transform: scale(1.045);
 }
 
 .service-card div,
@@ -316,6 +419,17 @@ h3 {
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.05);
   font-weight: 800;
+  animation: fadeUp 0.7s ease both;
+  transition:
+    transform 0.24s ease,
+    background 0.24s ease,
+    border-color 0.24s ease;
+}
+
+.why-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-4px);
 }
 
 .why-item span {
@@ -342,6 +456,11 @@ blockquote,
   border-radius: 8px;
   background: var(--white);
   padding: 26px;
+  animation: fadeUp 0.7s ease both;
+  transition:
+    transform 0.26s ease,
+    box-shadow 0.26s ease,
+    border-color 0.26s ease;
 }
 
 .package-card p {
@@ -380,6 +499,17 @@ blockquote,
   color: var(--ink);
   padding: 0 16px;
   cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tabs button:hover,
+.filter-row button:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
 }
 
 .filter-row button.active {
@@ -395,6 +525,8 @@ blockquote,
   overflow: hidden;
   border-radius: 8px;
   background: var(--graphite);
+  animation: fadeUp 0.8s ease both;
+  box-shadow: 0 28px 70px rgba(10, 13, 17, 0.16);
 }
 
 .before-after img,
@@ -407,6 +539,7 @@ blockquote,
 .after-layer {
   overflow: hidden;
   border-right: 3px solid var(--accent);
+  transition: width 0.16s ease;
 }
 
 .after-layer img {
@@ -473,6 +606,15 @@ cite {
   border-top: 2px solid var(--accent);
   background: var(--surface);
   padding: 24px;
+  animation: fadeUp 0.7s ease both;
+  transition:
+    transform 0.24s ease,
+    background 0.24s ease;
+}
+
+.step:hover {
+  background: #eef1f4;
+  transform: translateY(-4px);
 }
 
 .step span {
@@ -495,6 +637,8 @@ cite {
   border-radius: 8px;
   background: var(--white);
   padding: 24px;
+  animation: fadeUp 0.75s ease both;
+  box-shadow: 0 18px 45px rgba(10, 13, 17, 0.06);
 }
 
 label {
@@ -516,6 +660,17 @@ textarea {
   color: var(--ink);
   padding: 12px 14px;
   outline-color: var(--accent);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(216, 15, 37, 0.55);
+  box-shadow: 0 0 0 4px rgba(216, 15, 37, 0.08);
 }
 
 textarea {
@@ -556,6 +711,7 @@ textarea {
     url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=80");
   background-size: cover;
   padding: 24px;
+  animation: fadeUp 0.75s ease both;
 }
 
 .mobile-whatsapp {
@@ -577,6 +733,11 @@ textarea {
   border-radius: 8px;
   padding: 24px;
   background: var(--white);
+  animation: fadeUp 0.7s ease both;
+  transition:
+    transform 0.26s ease,
+    box-shadow 0.26s ease,
+    border-color 0.26s ease;
 }
 
 .simple-card img {
@@ -584,6 +745,52 @@ textarea {
   margin: -24px -24px 22px;
   width: calc(100% + 48px);
   border-radius: 8px 8px 0 0;
+  transition: transform 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes headerDrop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0.92;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes whatsappPulse {
+  0%,
+  100% {
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.22), 0 0 0 0 rgba(24, 183, 93, 0.28);
+  }
+
+  50% {
+    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.22), 0 0 0 10px rgba(24, 183, 93, 0);
+  }
 }
 
 @media (max-width: 980px) {
@@ -678,5 +885,17 @@ textarea {
     padding: 0 20px;
     font-weight: 900;
     box-shadow: 0 16px 35px rgba(0, 0, 0, 0.22);
+    animation: whatsappPulse 2.4s ease infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

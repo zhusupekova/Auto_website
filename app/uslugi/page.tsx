@@ -21,7 +21,7 @@ export default function ServicesPage() {
               <img src={service.image} alt={service.title} />
               <h3>{service.title}</h3>
               <p>{service.lead}</p>
-              <strong>{service.price} ₽</strong>
+              <strong>{service.price} сом</strong>
               <p><a href={`/uslugi/${service.slug}`}>Подробнее</a> · <a href={whatsappHref}>WhatsApp</a></p>
             </article>
           ))}

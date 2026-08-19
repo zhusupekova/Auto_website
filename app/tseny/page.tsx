@@ -21,7 +21,7 @@ export default function PricesPage() {
               <h3>{pack.name}</h3>
               <p>{pack.duration}</p>
               <ul>{pack.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              <strong>{pack.price} ₽</strong>
+              <strong>{pack.price} сом</strong>
               <a className="button primary" href={whatsappHref}>Рассчитать пакет</a>
             </article>
           ))}

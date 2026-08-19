@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${service.title} - цена ${service.price} ₽`,
+    title: `${service.title} - цена ${service.price} сом`,
     description: `${service.lead} ${service.details}`,
     openGraph: {
       title: service.title,
@@ -61,7 +61,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           <aside className="simple-card">
             <img src={service.image} alt={service.title} />
             <h3>Ориентир по цене</h3>
-            <strong>{service.price} ₽</strong>
+            <strong>{service.price} сом</strong>
             <p>Финальная стоимость зависит от класса авто, состояния и выбранных материалов.</p>
           </aside>
         </div>

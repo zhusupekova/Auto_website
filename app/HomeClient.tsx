@@ -1,7 +1,20 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { packages, projects, reviews, services, whatsappHref, phone, city, images } from "./data";
+import {
+  address,
+  city,
+  images,
+  instagramHref,
+  packages,
+  phone,
+  projects,
+  reviews,
+  routeHref,
+  services,
+  telegramHref,
+  whatsappHref,
+} from "./data";
 
 const filters = ["Все", "Полировка", "Химчистка", "Оклейка пленкой", "Тонировка"];
 
@@ -76,7 +89,7 @@ export default function HomeClient() {
                 <h3>{service.title}</h3>
                 <p>{service.lead}</p>
                 <div className="card-foot">
-                  <strong>{service.price} ₽</strong>
+            <strong>{service.price} сом</strong>
                   <a href={`/uslugi/${service.slug}`}>Узнать стоимость</a>
                 </div>
               </div>
@@ -115,7 +128,7 @@ export default function HomeClient() {
               <h3>{pack.name}</h3>
               <p>{pack.duration}</p>
               <ul>{pack.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              <strong>{pack.price} ₽</strong>
+              <strong>{pack.price} сом</strong>
               <a className="button primary" href={whatsappHref}>Выбрать пакет</a>
             </article>
           ))}
@@ -169,9 +182,9 @@ export default function HomeClient() {
           <p className="eyebrow">Отзывы и доверие</p>
           <h2>Клиенты возвращаются за понятным процессом</h2>
           <div className="rating-links">
-            <a href="#">2GIS 4.9</a>
-            <a href="#">Google Maps 4.8</a>
-            <a href="#">Instagram работы</a>
+            <a href="https://2gis.kg/bishkek/search/детейлинг">2GIS 4.9</a>
+            <a href={routeHref}>Google Maps 4.8</a>
+            <a href={instagramHref}>Instagram работы</a>
           </div>
         </div>
         <div className="review-grid">
@@ -224,7 +237,7 @@ export default function HomeClient() {
                 <option value="heavy">Сложное</option>
               </select>
             </label>
-            <strong>Ориентир: от {estimate.toLocaleString("ru-RU")} ₽</strong>
+            <strong>Ориентир: от {estimate.toLocaleString("ru-RU")} сом</strong>
           </div>
         </div>
         <form className="lead-form">
@@ -236,8 +249,8 @@ export default function HomeClient() {
           <a className="button primary" href={whatsappHref}>Отправить в WhatsApp</a>
           <div className="contact-buttons">
             <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>Позвонить</a>
-            <a href="#">Instagram</a>
-            <a href="#">Telegram</a>
+            <a href={instagramHref}>Instagram</a>
+            <a href={telegramHref}>Telegram</a>
           </div>
         </form>
       </section>
@@ -245,18 +258,18 @@ export default function HomeClient() {
       <footer className="footer" id="contacts">
         <div>
           <a className="brand" href="/"><span>MC</span> Monaco Care</a>
-          <p>СТО, детейлинг, полировка авто, химчистка салона, оклейка пленкой, керамика, тонировка и ремонт авто в {city}.</p>
+          <p>СТО, детейлинг, полировка авто, химчистка салона, оклейка пленкой, керамика, тонировка и ремонт авто в {city}, Кыргызстан.</p>
         </div>
         <div>
           <h3>Контакты</h3>
-          <p>Адрес: ул. Детейлинга, 12</p>
+          <p>Адрес: {address}</p>
           <p>График: ежедневно 09:00-20:00</p>
           <p>{phone}</p>
           <a href={whatsappHref}>WhatsApp</a>
         </div>
         <div className="map-card">
           <p>Карта и маршрут</p>
-          <a className="button secondary" href="#">Построить маршрут</a>
+          <a className="button secondary" href={routeHref}>Построить маршрут</a>
         </div>
       </footer>
       <a className="mobile-whatsapp" href={whatsappHref}>WhatsApp</a>

@@ -1,7 +1,12 @@
-export const city = "вашем городе";
-export const phone = "+7 (700) 000-00-00";
+export const city = "Бишкеке";
+export const address = "г. Бишкек, ул. Токтогула, 125";
+export const phone = "+996 555 12 34 56";
+export const instagramHref = "https://instagram.com/monaco.care.kg";
+export const telegramHref = "https://t.me/monaco_care_kg";
+export const routeHref =
+  "https://www.google.com/maps/search/?api=1&query=%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C%20%D1%83%D0%BB.%20%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0%2C%20125";
 export const whatsappHref =
-  "https://wa.me/77000000000?text=%D0%A5%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82";
+  "https://wa.me/996555123456?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82";
 
 export const images = {
   hero:
