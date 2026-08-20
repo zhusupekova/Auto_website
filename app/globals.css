@@ -90,6 +90,12 @@ img {
   font-size: 14px;
 }
 
+.header-phone {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14px;
+  font-weight: 900;
+}
+
 .header-cta,
 .button,
 .service-card a,
@@ -128,7 +134,15 @@ img {
   padding: 0 18px;
 }
 
+.button.ghost {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+  padding: 0 18px;
+}
+
 .button.secondary:hover,
+.button.ghost:hover,
 .header-cta:hover,
 .service-card a:hover,
 .contact-buttons a:hover,
@@ -170,6 +184,24 @@ img {
 
 .hero-actions {
   animation-delay: 0.24s;
+}
+
+.hero-note {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.8);
+  animation: fadeUp 0.8s ease both;
+  animation-delay: 0.29s;
+}
+
+.hero-note strong {
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  padding: 6px 12px;
+  font-size: 13px;
 }
 
 .proof-row {
@@ -382,6 +414,24 @@ blockquote:nth-child(3n),
   line-height: 1.55;
 }
 
+.service-meta,
+.service-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 4px;
+}
+
+.service-meta span,
+.service-detail-meta span {
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
 .card-foot {
   display: flex;
   gap: 16px;
@@ -392,6 +442,107 @@ blockquote:nth-child(3n),
 
 .service-card a {
   color: var(--accent);
+}
+
+.details-link {
+  min-height: auto !important;
+  margin-top: 10px;
+  justify-content: flex-start !important;
+  color: var(--muted) !important;
+  font-size: 13px;
+}
+
+.proof-section,
+.materials-section,
+.cars-band {
+  padding: 88px max(24px, calc((100vw - 1180px) / 2));
+}
+
+.proof-section {
+  background: var(--surface);
+}
+
+.proof-card-grid,
+.materials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.proof-card,
+.material-card {
+  min-height: 190px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  padding: 24px;
+  animation: fadeUp 0.7s ease both;
+  transition:
+    transform 0.26s ease,
+    box-shadow 0.26s ease,
+    border-color 0.26s ease;
+}
+
+.proof-card:hover,
+.material-card:hover {
+  border-color: rgba(216, 15, 37, 0.22);
+  box-shadow: 0 24px 55px rgba(10, 13, 17, 0.1);
+  transform: translateY(-5px);
+}
+
+.proof-card span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  font-weight: 900;
+  margin-bottom: 22px;
+}
+
+.materials-section {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 34px;
+  align-items: start;
+  background: var(--graphite);
+  color: var(--white);
+}
+
+.materials-section p {
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.7;
+}
+
+.material-card {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cars-band {
+  background: var(--white);
+}
+
+.cars-band h2 {
+  max-width: 780px;
+}
+
+.cars-band div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.cars-band span {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 12px 16px;
+  color: var(--ink);
+  font-weight: 900;
 }
 
 .dark-section {
@@ -718,6 +869,32 @@ textarea {
   display: none;
 }
 
+.mobile-action-bar {
+  display: none;
+}
+
+.faq-block {
+  display: grid;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.faq-block details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  padding: 16px 18px;
+}
+
+.faq-block summary {
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.faq-block p {
+  margin: 12px 0 0;
+}
+
 .simple-page {
   padding-top: 140px;
 }
@@ -746,6 +923,34 @@ textarea {
   width: calc(100% + 48px);
   border-radius: 8px 8px 0 0;
   transition: transform 0.8s ease;
+}
+
+.seo-landing {
+  display: grid;
+  gap: 34px;
+}
+
+.seo-hero {
+  max-width: 860px;
+}
+
+.seo-hero .button.secondary {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.seo-proof {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.seo-proof div {
+  border-radius: 8px;
+  background: var(--graphite);
+  color: var(--white);
+  padding: 20px;
+  font-weight: 900;
 }
 
 @keyframes fadeUp {
@@ -794,7 +999,8 @@ textarea {
 }
 
 @media (max-width: 980px) {
-  .site-header nav {
+  .site-header nav,
+  .header-phone {
     display: none;
   }
 
@@ -803,14 +1009,18 @@ textarea {
   .trust-section,
   .calculator,
   .footer,
-  .simple-grid {
+  .simple-grid,
+  .materials-section {
     grid-template-columns: 1fr;
   }
 
   .package-grid,
   .review-grid,
   .steps,
-  .why-grid {
+  .why-grid,
+  .proof-card-grid,
+  .materials-grid,
+  .seo-proof {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -837,7 +1047,10 @@ textarea {
   .package-grid,
   .project-grid,
   .steps,
-  .why-grid {
+  .why-grid,
+  .proof-card-grid,
+  .materials-grid,
+  .seo-proof {
     grid-template-columns: 1fr;
   }
 
@@ -862,7 +1075,10 @@ textarea {
   .trust-section,
   .calculator,
   .footer,
-  .simple-page {
+  .simple-page,
+  .proof-section,
+  .materials-section,
+  .cars-band {
     padding: 64px 18px;
   }
 
@@ -871,20 +1087,36 @@ textarea {
   }
 
   .mobile-whatsapp {
+    display: none;
+  }
+
+  .mobile-action-bar {
     position: fixed;
     z-index: 30;
-    right: 16px;
-    bottom: 16px;
-    display: inline-flex;
-    min-height: 50px;
-    align-items: center;
-    justify-content: center;
-    border-radius: 999px;
-    background: #18b75d;
-    color: var(--white);
-    padding: 0 20px;
-    font-weight: 900;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    background: rgba(10, 13, 17, 0.92);
     box-shadow: 0 16px 35px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(16px);
+  }
+
+  .mobile-action-bar a {
+    display: grid;
+    min-height: 52px;
+    place-items: center;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 900;
+  }
+
+  .mobile-action-bar a:first-child {
+    background: #18b75d;
     animation: whatsappPulse 2.4s ease infinite;
   }
 }

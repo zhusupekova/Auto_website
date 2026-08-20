@@ -8,6 +8,11 @@ export const routeHref =
 export const whatsappHref =
   "https://wa.me/996555123456?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82";
 
+export function whatsappFor(topic: string) {
+  const text = encodeURIComponent(`Салам, хочу рассчитать: ${topic}. Авто: `);
+  return `https://wa.me/996555123456?text=${text}`;
+}
+
 export const images = {
   hero:
     "https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=2200&q=85",
@@ -28,6 +33,8 @@ export const services = [
     slug: "diagnostika-i-remont",
     title: "Диагностика и ремонт",
     price: "от 3 000",
+    duration: "1-2 часа",
+    material: "Launch, Autel, Bosch, проверенные расходники",
     image: images.service,
     lead: "Компьютерная диагностика, ходовая, тормозная система, электрика и точечный ремонт без лишних работ.",
     details:
@@ -37,6 +44,8 @@ export const services = [
     slug: "tehnicheskoe-obsluzhivanie",
     title: "Техническое обслуживание",
     price: "от 5 000",
+    duration: "2-4 часа",
+    material: "Масла Motul/Shell/Mobil, фильтры Mann/Mahle",
     image: images.box,
     lead: "Регламентное ТО, масла, фильтры, жидкости, свечи, тормозные колодки и сезонная подготовка.",
     details:
@@ -46,6 +55,8 @@ export const services = [
     slug: "polirovka-kuzova",
     title: "Полировка кузова",
     price: "от 25 000",
+    duration: "1-2 дня",
+    material: "Rupes, Koch Chemie, Menzerna, замер ЛКП",
     image: images.polish,
     lead: "Восстановительная и финишная полировка с замерами ЛКП, удалением голограмм и мелких рисок.",
     details:
@@ -55,6 +66,8 @@ export const services = [
     slug: "himchistka-salona",
     title: "Химчистка салона",
     price: "от 18 000",
+    duration: "1 день",
+    material: "Koch Chemie, Colourlock, Tornador, экстрактор",
     image: images.interior,
     lead: "Глубокая чистка ткани, кожи, пластика, потолка и багажника с бережной сушкой.",
     details:
@@ -64,6 +77,8 @@ export const services = [
     slug: "keramicheskoe-pokrytie",
     title: "Керамическое покрытие",
     price: "от 45 000",
+    duration: "1-2 дня",
+    material: "Gtechniq, CarPro, Gyeon, подготовка ЛКП",
     image: images.polish,
     lead: "Защитное покрытие для блеска, гидрофоба и более простой мойки после подготовки кузова.",
     details:
@@ -73,6 +88,8 @@ export const services = [
     slug: "okleyka-poliuretanovoy-plenkoy",
     title: "Оклейка полиуретановой пленкой",
     price: "от 80 000",
+    duration: "2-5 дней",
+    material: "PPF 180-200 микрон, лекала, подворот краев",
     image: images.film,
     lead: "Защита зон риска или полного кузова прозрачной PPF-пленкой с аккуратной подвороткой краев.",
     details:
@@ -82,6 +99,8 @@ export const services = [
     slug: "tonirovka",
     title: "Тонировка",
     price: "от 12 000",
+    duration: "3-5 часов",
+    material: "Атермальная и тонировочная пленка",
     image: images.tint,
     lead: "Тонировка стекол, атермальные пленки и подбор светопропускаемости под задачу клиента.",
     details:
@@ -91,6 +110,8 @@ export const services = [
     slug: "shumoizolyatsiya",
     title: "Шумоизоляция",
     price: "от 60 000",
+    duration: "2-4 дня",
+    material: "Вибро- и шумоизоляция Comfortmat/StP",
     image: images.interior,
     lead: "Двери, арки, багажник, пол и комплексная шумоизоляция для тише поездок и плотнее звучания аудио.",
     details:
@@ -100,6 +121,8 @@ export const services = [
     slug: "vosstanovlenie-salona",
     title: "Ремонт и восстановление салона",
     price: "от 15 000",
+    duration: "1-3 дня",
+    material: "Кожа, винил, пластик, подбор цвета и фактуры",
     image: images.interior,
     lead: "Локальный ремонт кожи, пластика, руля, сидений и восстановление изношенных элементов.",
     details:
@@ -109,12 +132,96 @@ export const services = [
     slug: "moyka-i-kompleksnyy-uhod",
     title: "Мойка и комплексный уход",
     price: "от 4 000",
+    duration: "1-3 часа",
+    material: "Двухфазная мойка, pH-neutral химия, защита",
     image: images.wash,
     lead: "Двухфазная мойка, уход за дисками, пластиком, стеклами, резиной и быстрые защитные составы.",
     details:
       "Подходит для регулярного ухода после детейлинга и перед важной поездкой или продажей автомобиля.",
   },
 ];
+
+export const popularCars = [
+  "Toyota Camry",
+  "Toyota Land Cruiser",
+  "Lexus LX/RX",
+  "Mercedes-Benz",
+  "BMW",
+  "Hyundai/Kia",
+  "Range Rover",
+  "Porsche",
+];
+
+export const materials = [
+  {
+    name: "PPF-пленки",
+    text: "Прозрачная полиуретановая защита зон риска или полного кузова с аккуратной подгонкой.",
+  },
+  {
+    name: "Керамика и гидрофоб",
+    text: "Составы для блеска, простого ухода и защиты ЛКП, стекол, дисков и пластика.",
+  },
+  {
+    name: "Полировальные системы",
+    text: "Пасты, круги и машинки под состояние лака, цвет кузова и желаемый результат.",
+  },
+  {
+    name: "Химия для салона",
+    text: "Бережные составы для кожи, ткани, потолка, пластика и удаления запахов.",
+  },
+];
+
+export const guarantees = [
+  "Смета и сроки согласуются до начала работ",
+  "Фото- и видеоотчет отправляем в WhatsApp",
+  "Гарантия до 12 месяцев по выбранным работам",
+  "Рекомендации по уходу после выдачи авто",
+];
+
+export const seoLandingPages = {
+  "sto-bishkek": {
+    title: "СТО Бишкек",
+    h1: "СТО в Бишкеке с прозрачной сметой",
+    lead: "Диагностика, техническое обслуживание, ремонт ходовой, тормозной системы, электрики и сезонная подготовка авто.",
+    service: "Диагностика и ремонт",
+  },
+  "deteyling-bishkek": {
+    title: "Детейлинг Бишкек",
+    h1: "Детейлинг в Бишкеке для авто всех классов",
+    lead: "Полировка, химчистка, керамика, защита кузова, уход за салоном и комплексная подготовка автомобиля.",
+    service: "Комплексный детейлинг",
+  },
+  "polirovka-avto-bishkek": {
+    title: "Полировка авто Бишкек",
+    h1: "Полировка авто в Бишкеке",
+    lead: "Восстанавливаем блеск кузова, убираем голограммы и мелкие риски после замера и аккуратной подготовки ЛКП.",
+    service: "Полировка кузова",
+  },
+  "himchistka-salona-bishkek": {
+    title: "Химчистка салона Бишкек",
+    h1: "Химчистка салона авто в Бишкеке",
+    lead: "Глубокая чистка кожи, ткани, потолка, пластика и багажника с бережной сушкой и отчетом по этапам.",
+    service: "Химчистка салона",
+  },
+  "okleyka-plenkoy-bishkek": {
+    title: "Оклейка пленкой Бишкек",
+    h1: "Оклейка авто полиуретановой пленкой в Бишкеке",
+    lead: "PPF-защита зон риска или полного кузова от сколов, пескоструя и следов городской эксплуатации.",
+    service: "Оклейка полиуретановой пленкой",
+  },
+  "keramika-avto-bishkek": {
+    title: "Керамика авто Бишкек",
+    h1: "Керамическое покрытие авто в Бишкеке",
+    lead: "Защитное покрытие для блеска, гидрофоба и более простой мойки после правильной подготовки кузова.",
+    service: "Керамическое покрытие",
+  },
+  "tonirovka-bishkek": {
+    title: "Тонировка Бишкек",
+    h1: "Тонировка авто в Бишкеке",
+    lead: "Тонировочные и атермальные пленки с аккуратной установкой, чистым краем и подбором под задачу клиента.",
+    service: "Тонировка",
+  },
+};
 
 export const packages = [
   {

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Nav from "../Nav";
-import { packages, whatsappHref } from "../data";
+import { packages, whatsappFor } from "../data";
 
 export const metadata: Metadata = {
   title: "Цены и пакеты",
@@ -22,7 +22,7 @@ export default function PricesPage() {
               <p>{pack.duration}</p>
               <ul>{pack.items.map((item) => <li key={item}>{item}</li>)}</ul>
               <strong>{pack.price} сом</strong>
-              <a className="button primary" href={whatsappHref}>Рассчитать пакет</a>
+              <a className="button primary" href={whatsappFor(pack.name)}>Рассчитать пакет</a>
             </article>
           ))}
         </div>

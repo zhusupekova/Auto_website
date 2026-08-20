@@ -4,15 +4,19 @@ import { useMemo, useState } from "react";
 import {
   address,
   city,
+  guarantees,
   images,
   instagramHref,
+  materials,
   packages,
   phone,
+  popularCars,
   projects,
   reviews,
   routeHref,
   services,
   telegramHref,
+  whatsappFor,
   whatsappHref,
 } from "./data";
 
@@ -49,6 +53,7 @@ export default function HomeClient() {
           <a href="/otzyvy">Отзывы</a>
           <a href="/kontakty">Контакты</a>
         </nav>
+        <a className="header-phone" href={`tel:${phone.replace(/[^+\d]/g, "")}`}>{phone}</a>
         <a className="header-cta" href={whatsappHref}>Записаться</a>
       </header>
 
@@ -56,13 +61,18 @@ export default function HomeClient() {
         <div className="hero-inner">
           <p className="eyebrow">СТО • Детейлинг • Защита кузова</p>
           <h1>СТО и детейлинг-центр полного цикла</h1>
-          <p className="hero-copy">Ремонт, обслуживание, защита кузова и премиальный уход за автомобилем в одном месте</p>
+          <p className="hero-copy">Ремонт, обслуживание, защита кузова и премиальный уход за автомобилем в Бишкеке</p>
           <div className="hero-actions">
             <a className="button primary" href={whatsappHref}>Записаться в WhatsApp</a>
             <a className="button secondary" href="#calculator">Рассчитать стоимость</a>
+            <a className="button ghost" href={`tel:${phone.replace(/[^+\d]/g, "")}`}>Позвонить {phone}</a>
+          </div>
+          <div className="hero-note">
+            <strong>Бишкек</strong>
+            <span>Осмотр в боксе, смета до начала работ, отчет по этапам</span>
           </div>
           <div className="proof-row">
-            {["Гарантия на работы", "Фото- и видеоотчет", "Опытные мастера", "Авто всех классов"].map((item) => (
+            {["Гарантия до 12 месяцев", "Фото- и видеоотчет", "Смета до старта", "Авто всех классов"].map((item) => (
               <span key={item}>{item}</span>
             ))}
           </div>
@@ -88,10 +98,15 @@ export default function HomeClient() {
               <div>
                 <h3>{service.title}</h3>
                 <p>{service.lead}</p>
-                <div className="card-foot">
-            <strong>{service.price} сом</strong>
-                  <a href={`/uslugi/${service.slug}`}>Узнать стоимость</a>
+                <div className="service-meta">
+                  <span>{service.duration}</span>
+                  <span>{service.material}</span>
                 </div>
+                <div className="card-foot">
+                  <strong>{service.price} сом</strong>
+                  <a href={whatsappFor(service.title)}>Рассчитать</a>
+                </div>
+                <a className="details-link" href={`/uslugi/${service.slug}`}>Подробнее об услуге</a>
               </div>
             </article>
           ))}
@@ -117,6 +132,22 @@ export default function HomeClient() {
         </div>
       </section>
 
+      <section className="proof-section">
+        <div className="section-head">
+          <p className="eyebrow">Доказательства</p>
+          <h2>Что снижает риск для клиента</h2>
+          <p>Перед началом работ показываем состояние авто, объясняем варианты и фиксируем согласованный объем.</p>
+        </div>
+        <div className="proof-card-grid">
+          {guarantees.map((item) => (
+            <article className="proof-card" key={item}>
+              <span>✓</span>
+              <h3>{item}</h3>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="section">
         <div className="section-head">
           <p className="eyebrow">Пакеты</p>
@@ -129,9 +160,33 @@ export default function HomeClient() {
               <p>{pack.duration}</p>
               <ul>{pack.items.map((item) => <li key={item}>{item}</li>)}</ul>
               <strong>{pack.price} сом</strong>
-              <a className="button primary" href={whatsappHref}>Выбрать пакет</a>
+              <a className="button primary" href={whatsappFor(pack.name)}>Выбрать пакет</a>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="materials-section">
+        <div>
+          <p className="eyebrow">Материалы</p>
+          <h2>Работаем с понятными технологиями, а не “магией детейлинга”</h2>
+          <p>Для каждого авто подбираем материалы под состояние, бюджет и ожидаемый срок защиты.</p>
+        </div>
+        <div className="materials-grid">
+          {materials.map((item) => (
+            <article className="material-card" key={item.name}>
+              <h3>{item.name}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="cars-band">
+        <p className="eyebrow">Авто в Бишкеке</p>
+        <h2>Часто работаем с популярными моделями Кыргызстана</h2>
+        <div>
+          {popularCars.map((car) => <span key={car}>{car}</span>)}
         </div>
       </section>
 
@@ -245,7 +300,7 @@ export default function HomeClient() {
           <input placeholder="Телефон" aria-label="Телефон" />
           <input placeholder="Марка и модель авто" aria-label="Марка и модель авто" />
           <select aria-label="Интересующая услуга"><option>Интересующая услуга</option>{services.map((service) => <option key={service.slug}>{service.title}</option>)}</select>
-          <textarea placeholder="Комментарий" aria-label="Комментарий" />
+          <textarea placeholder="Что хотите сделать с авто?" aria-label="Что хотите сделать с авто?" />
           <a className="button primary" href={whatsappHref}>Отправить в WhatsApp</a>
           <div className="contact-buttons">
             <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>Позвонить</a>
@@ -273,6 +328,11 @@ export default function HomeClient() {
         </div>
       </footer>
       <a className="mobile-whatsapp" href={whatsappHref}>WhatsApp</a>
+      <nav className="mobile-action-bar" aria-label="Быстрая связь">
+        <a href={whatsappHref}>WhatsApp</a>
+        <a href={`tel:${phone.replace(/[^+\d]/g, "")}`}>Позвонить</a>
+        <a href="#calculator">Расчет</a>
+      </nav>
     </main>
   );
 }
