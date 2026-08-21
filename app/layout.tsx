@@ -17,8 +17,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase,
     title: {
-      default: "Monaco Care - СТО и детейлинг-центр",
-      template: "%s | Monaco Care",
+      default: "Elite Car Care Bishkek - СТО и детейлинг-центр",
+      template: "%s | Elite Car Care",
     },
     description:
       "СТО и детейлинг полного цикла в Бишкеке: ремонт авто, ТО, полировка, химчистка, керамика, оклейка пленкой и тонировка.",
@@ -40,14 +40,14 @@ export async function generateMetadata(): Promise<Metadata> {
       shortcut: "/favicon.svg",
     },
     openGraph: {
-      title: "Monaco Care - СТО и детейлинг-центр",
+      title: "Elite Car Care Bishkek - СТО и детейлинг-центр",
       description:
         "Ремонт, обслуживание, защита кузова и премиальный уход за автомобилем в Бишкеке.",
       images: [{ url: "/og.png", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "Monaco Care - СТО и детейлинг-центр",
+      title: "Elite Car Care Bishkek - СТО и детейлинг-центр",
       description:
         "Ремонт, обслуживание, защита кузова и премиальный уход за автомобилем в Бишкеке.",
       images: ["/og.png"],

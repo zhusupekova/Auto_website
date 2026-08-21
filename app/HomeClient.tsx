@@ -43,8 +43,8 @@ export default function HomeClient() {
     <main>
       <header className="site-header">
         <a className="brand" href="/">
-          <span>MC</span>
-          Monaco Care
+          <span>EC</span>
+          Elite Car Care
         </a>
         <nav aria-label="Основная навигация">
           <a href="/uslugi">Услуги</a>
@@ -312,7 +312,7 @@ export default function HomeClient() {
 
       <footer className="footer" id="contacts">
         <div>
-          <a className="brand" href="/"><span>MC</span> Monaco Care</a>
+          <a className="brand" href="/"><span>EC</span> Elite Car Care</a>
           <p>СТО, детейлинг, полировка авто, химчистка салона, оклейка пленкой, керамика, тонировка и ремонт авто в {city}, Кыргызстан.</p>
         </div>
         <div>

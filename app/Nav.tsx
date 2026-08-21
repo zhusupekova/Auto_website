@@ -4,8 +4,8 @@ export default function Nav() {
   return (
     <header className="site-header">
       <a className="brand" href="/">
-        <span>MC</span>
-        Monaco Care
+        <span>EC</span>
+        Elite Car Care
       </a>
       <nav aria-label="Основная навигация">
         <a href="/uslugi">Услуги</a>
