@@ -188,6 +188,10 @@
       font-size: 13px;
     }
 
+    .mobile-proof-strip {
+      display: none;
+    }
+
     .proof-row {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -223,6 +227,34 @@
       font-size: clamp(20px, 3vw, 34px);
     }
 
+    .quick-request {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+      align-items: center;
+      padding: 28px max(24px, calc((100vw - 1180px) / 2));
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+
+    .quick-request p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .quick-request-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .quick-request-actions .button.secondary {
+      border-color: var(--line);
+      color: var(--ink);
+    }
+
     .section, .dark-section, .proof-section, .materials-section,
     .comparison-section, .trust-section, .calculator, .footer, .cars-band {
       padding-top: 88px;
@@ -233,6 +265,10 @@
     .section-head p:not(.eyebrow), .comparison-copy p, .calculator p, .footer p {
       color: var(--muted);
       line-height: 1.7;
+    }
+
+    .mobile-section-tools {
+      display: none;
     }
 
     .service-grid {
@@ -459,6 +495,16 @@
     textarea { min-height: 110px; resize: vertical; }
     .contact-buttons a { flex: 1; border: 1px solid var(--line); color: var(--ink); }
 
+    .form-helper {
+      margin: -2px 0 4px;
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
     .footer {
       display: grid;
       grid-template-columns: 1.2fr 1fr 1fr;
@@ -507,24 +553,186 @@
     @media (max-width: 680px) {
       .site-header { top: 10px; }
       .header-cta { display: none; }
-      .hero { min-height: 88vh; }
+      .hero {
+        min-height: auto;
+        align-items: stretch;
+      }
+
+      .hero-inner {
+        padding-top: 112px;
+        padding-bottom: 34px;
+      }
+
+      h1 {
+        font-size: clamp(36px, 11vw, 46px);
+        line-height: 1.02;
+      }
+
+      h2 {
+        font-size: clamp(28px, 9vw, 38px);
+      }
+
       .hero-copy { font-size: 18px; }
-      .proof-row, .stats-band, .package-grid, .project-grid, .steps,
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+        min-height: 50px;
+      }
+
+      .hero-note {
+        align-items: flex-start;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .mobile-proof-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 20px;
+      }
+
+      .mobile-proof-strip span {
+        min-height: 58px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 8px;
+        background: rgba(255,255,255,.1);
+        color: rgba(255,255,255,.92);
+        padding: 10px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .proof-row {
+        display: none;
+      }
+
+      .stats-band {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .stats-band strong {
+        padding: 20px 12px;
+        font-size: 22px;
+      }
+
+      .quick-request {
+        grid-template-columns: 1fr;
+        padding: 22px 18px;
+      }
+
+      .quick-request h3 {
+        margin-bottom: 8px;
+      }
+
+      .quick-request-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-content: stretch;
+      }
+
+      .quick-request-actions .button {
+        width: 100%;
+      }
+
+      .mobile-section-tools {
+        display: flex;
+        gap: 8px;
+        margin: -12px 0 18px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+
+      .mobile-section-tools a {
+        flex: 0 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        padding: 10px 12px;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 900;
+      }
+
+      .package-grid, .project-grid, .steps,
       .why-grid, .proof-card-grid, .materials-grid, .review-grid {
         grid-template-columns: 1fr;
       }
       .service-card, .project-card { grid-template-columns: 1fr; }
-      .service-card img, .project-card img { height: 220px; }
+      .service-card, .project-card {
+        min-height: auto;
+      }
+
+      .service-card img, .project-card img { height: 158px; }
       .service-card > div, .project-card > div { padding: 0 20px 22px; }
+
+      .service-card h3 {
+        margin-bottom: 8px;
+      }
+
+      .service-card p {
+        font-size: 14px;
+      }
+
+      .service-meta span {
+        font-size: 11px;
+      }
+
+      .card-foot {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .card-foot .card-link {
+        min-height: 46px;
+        border-radius: 6px;
+        background: var(--accent);
+        color: var(--white);
+      }
+
+      .before-after {
+        min-height: 260px;
+        height: 68vw;
+      }
+
+      input, select, textarea {
+        font-size: 16px;
+      }
+
+      .lead-form .button.primary,
+      .contact-buttons a {
+        width: 100%;
+        min-height: 50px;
+      }
+
+      .contact-buttons {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+
       .section, .dark-section, .proof-section, .materials-section,
       .comparison-section, .trust-section, .calculator, .footer, .cars-band {
         padding: 64px 18px;
       }
+
+      body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+      }
+
       .mobile-action-bar {
         position: fixed;
         z-index: 30;
         right: 12px;
-        bottom: 12px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
         left: 12px;
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
@@ -573,6 +781,12 @@
           <a class="button ghost" href="tel:+996555123456">Позвонить +996 555 12 34 56</a>
         </div>
         <div class="hero-note fade"><strong>Бишкек</strong><span>Осмотр в боксе, смета до начала работ, отчет по этапам</span></div>
+        <div class="mobile-proof-strip fade">
+          <span>Смета до работ</span>
+          <span>Отчет в WhatsApp</span>
+          <span>Гарантия</span>
+          <span>+996 звонок</span>
+        </div>
         <div class="proof-row fade">
           <span>Гарантия до 12 месяцев</span>
           <span>Фото- и видеоотчет</span>
@@ -589,11 +803,28 @@
       <strong>12 месяцев гарантии</strong>
     </section>
 
+    <section class="quick-request">
+      <div>
+        <h3>Не знаете точную услугу?</h3>
+        <p>Отправьте фото авто в WhatsApp. Предварительно оценим состояние, подскажем пакет и ориентир по цене до визита.</p>
+      </div>
+      <div class="quick-request-actions">
+        <a class="button primary" href="https://wa.me/996555123456?text=Салам,%20хочу%20отправить%20фото%20авто%20для%20оценки">Отправить фото авто</a>
+        <a class="button secondary" href="tel:+996555123456">Позвонить</a>
+      </div>
+    </section>
+
     <section class="section" id="services">
       <div class="section-head">
         <p class="eyebrow">Услуги</p>
         <h2>Все работы в одном центре</h2>
         <p>Согласуем смету и сроки до начала работ. Вы видите каждый этап: отправляем фото- и видеоотчет в WhatsApp.</p>
+      </div>
+      <div class="mobile-section-tools" aria-label="Быстрые услуги">
+        <a href="https://wa.me/996555123456?text=Салам,%20хочу%20рассчитать%20полировку">Полировка</a>
+        <a href="https://wa.me/996555123456?text=Салам,%20хочу%20рассчитать%20химчистку">Химчистка</a>
+        <a href="https://wa.me/996555123456?text=Салам,%20хочу%20рассчитать%20PPF">PPF</a>
+        <a href="https://wa.me/996555123456?text=Салам,%20хочу%20рассчитать%20керамику">Керамика</a>
       </div>
       <div class="service-grid" id="serviceGrid"></div>
     </section>
@@ -733,6 +964,7 @@
             <select id="conditionType"><option value="new">Легкое</option><option value="ordinary">Обычное</option><option value="heavy">Сложное</option></select>
           </label>
           <strong id="estimate">Ориентир: от 25 000 сом</strong>
+          <p class="form-helper">Для точной цены отправьте 3-5 фото авто в WhatsApp: кузов, салон и проблемные зоны.</p>
         </div>
       </div>
       <form class="lead-form">
