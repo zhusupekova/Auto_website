@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monaco Care - СТО и детейлинг-центр в Бишкеке</title>
+  <meta name="description" content="СТО и детейлинг в Бишкеке: ремонт, ТО, полировка, химчистка, керамика, PPF, тонировка и премиальный уход за авто.">
+  <meta property="og:title" content="Monaco Care - СТО и детейлинг-центр">
+  <meta property="og:description" content="Ремонт, обслуживание, защита кузова и премиальный уход за автомобилем в Бишкеке.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --graphite: #0a0d11;
+      --ink: #151a21;
+      --muted: #606975;
+      --line: #e4e7eb;
+      --surface: #f4f6f8;
+      --white: #ffffff;
+      --accent: #d80f25;
+      --accent-dark: #a40819;
+      --green: #18b75d;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: Inter, Manrope, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    button, input, select, textarea { font: inherit; }
+
+    .site-header {
+      position: fixed;
+      z-index: 20;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1180px, calc(100% - 28px));
+      padding: 10px 12px 10px 16px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 8px;
+      background: rgba(10,13,17,.82);
+      color: var(--white);
+      backdrop-filter: blur(18px);
+      animation: headerDrop .7s ease both;
+    }
+
+    .brand {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-weight: 900;
+    }
+
+    .brand span {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--white);
+      font-size: 13px;
+    }
+
+    .site-header nav {
+      display: flex;
+      gap: 20px;
+      color: rgba(255,255,255,.78);
+      font-size: 14px;
+    }
+
+    .header-phone {
+      color: rgba(255,255,255,.86);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .button, .header-cta, .card-link, .contact-buttons a, .rating-links a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      font-weight: 900;
+      transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .header-cta, .button.primary {
+      background: var(--accent);
+      color: var(--white);
+      padding: 0 18px;
+    }
+
+    .button.primary:hover {
+      background: var(--accent-dark);
+      box-shadow: 0 16px 34px rgba(216,15,37,.28);
+      transform: translateY(-2px);
+    }
+
+    .button.secondary, .button.ghost {
+      border: 1px solid rgba(255,255,255,.28);
+      color: var(--white);
+      padding: 0 18px;
+    }
+
+    .button.ghost { background: rgba(255,255,255,.08); }
+
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      align-items: flex-end;
+      background:
+        linear-gradient(90deg, rgba(9,11,14,.9), rgba(9,11,14,.56), rgba(9,11,14,.18)),
+        url("https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=2200&q=85") center/cover;
+      color: var(--white);
+    }
+
+    .hero-inner, .section, .dark-section, .proof-section, .materials-section,
+    .comparison-section, .trust-section, .calculator, .footer, .cars-band {
+      padding-left: max(24px, calc((100vw - 1180px) / 2));
+      padding-right: max(24px, calc((100vw - 1180px) / 2));
+    }
+
+    .hero-inner {
+      width: 100%;
+      padding-top: 150px;
+      padding-bottom: 64px;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 860px;
+      margin-bottom: 18px;
+      font-size: clamp(42px, 8vw, 86px);
+      line-height: .96;
+    }
+    h2 {
+      margin-bottom: 16px;
+      font-size: clamp(30px, 4vw, 54px);
+      line-height: 1.02;
+    }
+    h3 { font-size: 20px; line-height: 1.2; }
+
+    .hero-copy {
+      max-width: 680px;
+      color: rgba(255,255,255,.82);
+      font-size: 22px;
+      line-height: 1.45;
+    }
+
+    .hero-actions, .filter-row, .tabs, .contact-buttons, .rating-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-note {
+      display: inline-flex;
+      gap: 12px;
+      align-items: center;
+      margin-top: 20px;
+      color: rgba(255,255,255,.8);
+    }
+
+    .hero-note strong {
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--white);
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .proof-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      max-width: 980px;
+      margin-top: 46px;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .proof-row span {
+      min-height: 76px;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.11);
+      color: rgba(255,255,255,.9);
+      text-align: center;
+      font-weight: 900;
+      backdrop-filter: blur(10px);
+    }
+
+    .stats-band {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--graphite);
+      color: var(--white);
+    }
+
+    .stats-band strong {
+      padding: 28px 20px;
+      border-right: 1px solid rgba(255,255,255,.1);
+      text-align: center;
+      font-size: clamp(20px, 3vw, 34px);
+    }
+
+    .section, .dark-section, .proof-section, .materials-section,
+    .comparison-section, .trust-section, .calculator, .footer, .cars-band {
+      padding-top: 88px;
+      padding-bottom: 88px;
+    }
+
+    .section-head { max-width: 780px; margin-bottom: 34px; }
+    .section-head p:not(.eyebrow), .comparison-copy p, .calculator p, .footer p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card, .project-card {
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 22px;
+      min-height: 250px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      transition: transform .26s ease, box-shadow .26s ease, border-color .26s ease;
+    }
+
+    .service-card:hover, .project-card:hover, .package-card:hover,
+    .proof-card:hover, .material-card:hover {
+      border-color: rgba(216,15,37,.22);
+      box-shadow: 0 24px 55px rgba(10,13,17,.1);
+      transform: translateY(-5px);
+    }
+
+    .service-card > div, .project-card > div { padding: 24px 24px 24px 0; }
+    .service-card p, .project-card p { color: var(--muted); line-height: 1.55; }
+
+    .service-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 4px;
+    }
+
+    .service-meta span {
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .card-foot {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+    }
+
+    .card-link { color: var(--accent); }
+
+    .dark-section, .materials-section, .trust-section, .footer {
+      background: var(--graphite);
+      color: var(--white);
+    }
+
+    .why-grid, .proof-card-grid, .materials-grid, .package-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .why-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .why-item, .proof-card, .material-card, .package-card, blockquote {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 14px;
+      min-height: 100px;
+      align-items: center;
+      border-color: rgba(255,255,255,.1);
+      background: rgba(255,255,255,.05);
+      font-weight: 900;
+    }
+
+    .why-item span, .proof-card span {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    .proof-section { background: var(--surface); }
+    .proof-card, .package-card { background: var(--white); }
+    .proof-card span { margin-bottom: 22px; }
+
+    .package-card ul {
+      min-height: 156px;
+      margin: 0 0 20px;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .package-card strong { display: block; margin-bottom: 18px; font-size: 26px; }
+
+    .materials-section {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 34px;
+      align-items: start;
+    }
+    .materials-section p, .material-card p { color: rgba(255,255,255,.68); line-height: 1.7; }
+    .material-card { border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.06); }
+
+    .cars-band div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .cars-band span {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      padding: 12px 16px;
+      font-weight: 900;
+    }
+
+    .comparison-section {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 44px;
+      align-items: center;
+      background: var(--surface);
+    }
+
+    .tabs button, .filter-row button {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--ink);
+      padding: 0 16px;
+      cursor: pointer;
+    }
+    .filter-row button.active { border-color: var(--accent); background: var(--accent); color: var(--white); }
+
+    .before-after {
+      position: relative;
+      height: min(58vw, 520px);
+      min-height: 320px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--graphite);
+      box-shadow: 0 28px 70px rgba(10,13,17,.16);
+    }
+    .before-after img, .after-layer { position: absolute; inset: 0; height: 100%; }
+    .after-layer { overflow: hidden; border-right: 3px solid var(--accent); transition: width .16s ease; }
+    .after-layer img { width: min(1180px, calc(100vw - 48px)); max-width: none; }
+    .before-after input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: ew-resize; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+    .project-card span { color: var(--accent); font-size: 13px; font-weight: 900; }
+
+    .trust-section {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 34px;
+    }
+    .rating-links a { border: 1px solid rgba(255,255,255,.15); padding: 0 16px; }
+    .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    blockquote { margin: 0; border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.06); }
+    blockquote p { color: rgba(255,255,255,.82); line-height: 1.65; }
+    cite { color: var(--white); font-style: normal; font-weight: 900; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .step {
+      min-height: 170px;
+      border-top: 2px solid var(--accent);
+      background: var(--surface);
+      padding: 24px;
+    }
+    .step span { color: var(--accent); font-size: 32px; font-weight: 900; }
+
+    .calculator {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 36px;
+      background: var(--surface);
+    }
+    .quiz-box, .lead-form {
+      display: grid;
+      gap: 12px;
+      border-radius: 8px;
+      background: var(--white);
+      padding: 24px;
+      box-shadow: 0 18px 45px rgba(10,13,17,.06);
+    }
+    label { display: grid; gap: 8px; color: var(--muted); font-size: 14px; font-weight: 900; }
+    input, select, textarea {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--ink);
+      padding: 12px 14px;
+      outline-color: var(--accent);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .contact-buttons a { flex: 1; border: 1px solid var(--line); color: var(--ink); }
+
+    .footer {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px;
+    }
+    .footer .brand { margin-bottom: 18px; }
+    .footer p { color: rgba(255,255,255,.68); }
+    .map-card {
+      min-height: 190px;
+      display: grid;
+      align-content: end;
+      gap: 16px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(216,15,37,.8), rgba(10,13,17,.55)),
+        url("https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=900&q=80") center/cover;
+      padding: 24px;
+    }
+
+    .mobile-action-bar { display: none; }
+    .fade { animation: fadeUp .8s ease both; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes headerDrop {
+      from { opacity: 0; transform: translate(-50%, -14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    @keyframes whatsappPulse {
+      0%, 100% { box-shadow: 0 16px 35px rgba(0,0,0,.22), 0 0 0 0 rgba(24,183,93,.28); }
+      50% { box-shadow: 0 16px 35px rgba(0,0,0,.22), 0 0 0 10px rgba(24,183,93,0); }
+    }
+
+    @media (max-width: 980px) {
+      .site-header nav, .header-phone { display: none; }
+      .service-grid, .comparison-section, .trust-section, .calculator, .footer, .materials-section {
+        grid-template-columns: 1fr;
+      }
+      .package-grid, .review-grid, .steps, .why-grid, .proof-card-grid, .materials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .site-header { top: 10px; }
+      .header-cta { display: none; }
+      .hero { min-height: 88vh; }
+      .hero-copy { font-size: 18px; }
+      .proof-row, .stats-band, .package-grid, .project-grid, .steps,
+      .why-grid, .proof-card-grid, .materials-grid, .review-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-card, .project-card { grid-template-columns: 1fr; }
+      .service-card img, .project-card img { height: 220px; }
+      .service-card > div, .project-card > div { padding: 0 20px 22px; }
+      .section, .dark-section, .proof-section, .materials-section,
+      .comparison-section, .trust-section, .calculator, .footer, .cars-band {
+        padding: 64px 18px;
+      }
+      .mobile-action-bar {
+        position: fixed;
+        z-index: 30;
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 8px;
+        background: rgba(10,13,17,.92);
+        box-shadow: 0 16px 35px rgba(0,0,0,.22);
+        backdrop-filter: blur(16px);
+      }
+      .mobile-action-bar a {
+        display: grid;
+        min-height: 52px;
+        place-items: center;
+        color: var(--white);
+        font-size: 14px;
+        font-weight: 900;
+      }
+      .mobile-action-bar a:first-child { background: var(--green); animation: whatsappPulse 2.4s ease infinite; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span>MC</span> Monaco Care</a>
+    <nav aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#packages">Цены</a>
+      <a href="#portfolio">Работы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="header-phone" href="tel:+996555123456">+996 555 12 34 56</a>
+    <a class="header-cta" href="https://wa.me/996555123456?text=Салам,%20хочу%20записаться%20на%20осмотр">Записаться</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow fade">СТО • Детейлинг • Защита кузова</p>
+        <h1 class="fade">СТО и детейлинг-центр полного цикла</h1>
+        <p class="hero-copy fade">Ремонт, обслуживание, защита кузова и премиальный уход за автомобилем в Бишкеке</p>
+        <div class="hero-actions fade">
+          <a class="button primary" href="https://wa.me/996555123456?text=Салам,%20хочу%20рассчитать%20стоимость%20работ">Записаться в WhatsApp</a>
+          <a class="button secondary" href="#calculator">Рассчитать стоимость</a>
+          <a class="button ghost" href="tel:+996555123456">Позвонить +996 555 12 34 56</a>
+        </div>
+        <div class="hero-note fade"><strong>Бишкек</strong><span>Осмотр в боксе, смета до начала работ, отчет по этапам</span></div>
+        <div class="proof-row fade">
+          <span>Гарантия до 12 месяцев</span>
+          <span>Фото- и видеоотчет</span>
+          <span>Смета до старта</span>
+          <span>Авто всех классов</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-band">
+      <strong>5000+ авто</strong>
+      <strong>8+ лет опыта</strong>
+      <strong>1000+ отзывов</strong>
+      <strong>12 месяцев гарантии</strong>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-head">
+        <p class="eyebrow">Услуги</p>
+        <h2>Все работы в одном центре</h2>
+        <p>Согласуем смету и сроки до начала работ. Вы видите каждый этап: отправляем фото- и видеоотчет в WhatsApp.</p>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </section>
+
+    <section class="dark-section">
+      <div class="section-head">
+        <p class="eyebrow">Почему выбирают нас</p>
+        <h2>Премиальный подход без лишнего пафоса</h2>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><span></span>Прозрачная смета до начала работ</div>
+        <div class="why-item"><span></span>Фото- и видеоотчет в WhatsApp</div>
+        <div class="why-item"><span></span>Проверенные материалы</div>
+        <div class="why-item"><span></span>Гарантия на услуги</div>
+        <div class="why-item"><span></span>Чистый оборудованный бокс</div>
+        <div class="why-item"><span></span>Индивидуальный подход к каждому авто</div>
+      </div>
+    </section>
+
+    <section class="proof-section">
+      <div class="section-head">
+        <p class="eyebrow">Доказательства</p>
+        <h2>Что снижает риск для клиента</h2>
+        <p>Перед началом работ показываем состояние авто, объясняем варианты и фиксируем согласованный объем.</p>
+      </div>
+      <div class="proof-card-grid">
+        <article class="proof-card"><span>✓</span><h3>Смета и сроки согласуются до начала работ</h3></article>
+        <article class="proof-card"><span>✓</span><h3>Фото- и видеоотчет отправляем в WhatsApp</h3></article>
+        <article class="proof-card"><span>✓</span><h3>Гарантия до 12 месяцев по выбранным работам</h3></article>
+        <article class="proof-card"><span>✓</span><h3>Рекомендации по уходу после выдачи авто</h3></article>
+      </div>
+    </section>
+
+    <section class="section" id="packages">
+      <div class="section-head">
+        <p class="eyebrow">Пакеты</p>
+        <h2>Готовые комплексы под задачу</h2>
+      </div>
+      <div class="package-grid">
+        <article class="package-card"><h3>Базовый уход</h3><p>1 день</p><ul><li>Двухфазная мойка</li><li>Уборка салона</li><li>Очистка дисков</li><li>Защита пластика</li></ul><strong>от 14 000 сом</strong><a class="button primary" href="https://wa.me/996555123456?text=Салам,%20хочу%20пакет%20Базовый%20уход">Выбрать пакет</a></article>
+        <article class="package-card"><h3>Комплексный детейлинг</h3><p>2-3 дня</p><ul><li>Химчистка салона</li><li>Полировка кузова</li><li>Очистка ЛКП</li><li>Быстрая защита</li></ul><strong>от 65 000 сом</strong><a class="button primary" href="https://wa.me/996555123456?text=Салам,%20хочу%20комплексный%20детейлинг">Выбрать пакет</a></article>
+        <article class="package-card"><h3>Защита кузова</h3><p>3-5 дней</p><ul><li>Подготовка кузова</li><li>PPF зоны риска</li><li>Керамика</li><li>Отчет по этапам</li></ul><strong>от 120 000 сом</strong><a class="button primary" href="https://wa.me/996555123456?text=Салам,%20хочу%20защиту%20кузова">Выбрать пакет</a></article>
+        <article class="package-card"><h3>Premium</h3><p>5-7 дней</p><ul><li>Полная оклейка PPF</li><li>Керамика дисков и стекол</li><li>Детейлинг салона</li><li>12 месяцев гарантии</li></ul><strong>от 250 000 сом</strong><a class="button primary" href="https://wa.me/996555123456?text=Салам,%20хочу%20Premium%20защиту">Выбрать пакет</a></article>
+      </div>
+    </section>
+
+    <section class="materials-section">
+      <div>
+        <p class="eyebrow">Материалы</p>
+        <h2>Работаем с понятными технологиями, а не “магией детейлинга”</h2>
+        <p>Для каждого авто подбираем материалы под состояние, бюджет и ожидаемый срок защиты.</p>
+      </div>
+      <div class="materials-grid">
+        <article class="material-card"><h3>PPF-пленки</h3><p>Прозрачная полиуретановая защита зон риска или полного кузова с аккуратной подгонкой.</p></article>
+        <article class="material-card"><h3>Керамика и гидрофоб</h3><p>Составы для блеска, простого ухода и защиты ЛКП, стекол, дисков и пластика.</p></article>
+        <article class="material-card"><h3>Полировальные системы</h3><p>Пасты, круги и машинки под состояние лака, цвет кузова и желаемый результат.</p></article>
+        <article class="material-card"><h3>Химия для салона</h3><p>Бережные составы для кожи, ткани, потолка, пластика и удаления запахов.</p></article>
+      </div>
+    </section>
+
+    <section class="cars-band">
+      <p class="eyebrow">Авто в Бишкеке</p>
+      <h2>Часто работаем с популярными моделями Кыргызстана</h2>
+      <div>
+        <span>Toyota Camry</span><span>Toyota Land Cruiser</span><span>Lexus LX/RX</span><span>Mercedes-Benz</span><span>BMW</span><span>Hyundai/Kia</span><span>Range Rover</span><span>Porsche</span>
+      </div>
+    </section>
+
+    <section class="comparison-section">
+      <div class="comparison-copy">
+        <p class="eyebrow">До / после</p>
+        <h2>Результат виден на кузове, в салоне и в деталях</h2>
+        <p>Интерактивный пример показывает разницу после полировки, химчистки, оклейки пленкой и восстановления салона.</p>
+        <div class="tabs"><button>Полировка</button><button>Химчистка</button><button>Оклейка пленкой</button><button>Салон</button></div>
+      </div>
+      <div class="before-after">
+        <img src="https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=1400&q=85" alt="Автомобиль до работ">
+        <div class="after-layer" id="afterLayer" style="width: 52%">
+          <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=85" alt="Автомобиль после работ">
+        </div>
+        <input aria-label="Сравнить до и после" type="range" min="5" max="95" value="52" id="compareRange">
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="section-head">
+        <p class="eyebrow">Портфолио</p>
+        <h2>Реальные работы</h2>
+      </div>
+      <div class="filter-row" id="filters"></div>
+      <div class="project-grid" id="projects"></div>
+    </section>
+
+    <section class="trust-section" id="reviews">
+      <div>
+        <p class="eyebrow">Отзывы и доверие</p>
+        <h2>Клиенты возвращаются за понятным процессом</h2>
+        <div class="rating-links">
+          <a href="https://2gis.kg/bishkek/search/детейлинг">2GIS 4.9</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Бишкек,%20ул.%20Токтогула,%20125">Google Maps 4.8</a>
+          <a href="https://instagram.com/monaco.care.kg">Instagram работы</a>
+        </div>
+      </div>
+      <div class="review-grid">
+        <blockquote><p>“Перед началом показали смету, в процессе присылали видео. Машину забрал без сюрпризов по цене и срокам.”</p><cite>Алексей, BMW X5</cite></blockquote>
+        <blockquote><p>“Делала химчистку и керамику. Салон стал как после покупки, кузов моется заметно легче.”</p><cite>Марина, Lexus RX</cite></blockquote>
+        <blockquote><p>“Оклеили зоны риска пленкой. Края аккуратные, отчет был каждый день, гарантию выдали сразу.”</p><cite>Данияр, Mercedes GLE</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <p class="eyebrow">Процесс</p>
+        <h2>4 шага до готового автомобиля</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span>1</span><h3>Оставляете заявку</h3></div>
+        <div class="step"><span>2</span><h3>Проводим осмотр и расчет</h3></div>
+        <div class="step"><span>3</span><h3>Выполняем работы с отчетом</h3></div>
+        <div class="step"><span>4</span><h3>Передаем авто и даем рекомендации</h3></div>
+      </div>
+    </section>
+
+    <section class="calculator" id="calculator">
+      <div>
+        <p class="eyebrow">Онлайн-запись</p>
+        <h2>Рассчитать стоимость и записаться</h2>
+        <p>Оставьте данные или напишите в WhatsApp. Перед началом работ согласуем смету и сроки.</p>
+        <div class="quiz-box">
+          <label>Автомобиль
+            <select id="carType"><option value="sedan">Седан / хэтчбек</option><option value="suv">Кроссовер / SUV</option><option value="premium">Премиум / большой кузов</option></select>
+          </label>
+          <label>Услуга
+            <select id="serviceType"><option value="polish">Полировка</option><option value="clean">Химчистка</option><option value="ceramic">Керамика</option><option value="ppf">Оклейка PPF</option></select>
+          </label>
+          <label>Состояние
+            <select id="conditionType"><option value="new">Легкое</option><option value="ordinary">Обычное</option><option value="heavy">Сложное</option></select>
+          </label>
+          <strong id="estimate">Ориентир: от 25 000 сом</strong>
+        </div>
+      </div>
+      <form class="lead-form">
+        <input placeholder="Имя" aria-label="Имя">
+        <input placeholder="Телефон" aria-label="Телефон">
+        <input placeholder="Марка и модель авто" aria-label="Марка и модель авто">
+        <select aria-label="Интересующая услуга"><option>Интересующая услуга</option><option>Полировка кузова</option><option>Химчистка салона</option><option>Оклейка PPF</option><option>Керамика</option></select>
+        <textarea placeholder="Что хотите сделать с авто?" aria-label="Что хотите сделать с авто?"></textarea>
+        <a class="button primary" href="https://wa.me/996555123456?text=Салам,%20хочу%20рассчитать%20стоимость%20работ">Отправить в WhatsApp</a>
+        <div class="contact-buttons"><a href="tel:+996555123456">Позвонить</a><a href="https://instagram.com/monaco.care.kg">Instagram</a><a href="https://t.me/monaco_care_kg">Telegram</a></div>
+      </form>
+    </section>
+
+    <footer class="footer" id="contacts">
+      <div>
+        <a class="brand" href="#"><span>MC</span> Monaco Care</a>
+        <p>СТО, детейлинг, полировка авто, химчистка салона, оклейка пленкой, керамика, тонировка и ремонт авто в Бишкеке, Кыргызстан.</p>
+      </div>
+      <div>
+        <h3>Контакты</h3>
+        <p>Адрес: г. Бишкек, ул. Токтогула, 125</p>
+        <p>График: ежедневно 09:00-20:00</p>
+        <p>+996 555 12 34 56</p>
+        <a href="https://wa.me/996555123456">WhatsApp</a>
+      </div>
+      <div class="map-card">
+        <p>Карта и маршрут</p>
+        <a class="button secondary" href="https://www.google.com/maps/search/?api=1&query=Бишкек,%20ул.%20Токтогула,%20125">Построить маршрут</a>
+      </div>
+    </footer>
+
+    <nav class="mobile-action-bar" aria-label="Быстрая связь">
+      <a href="https://wa.me/996555123456?text=Салам,%20хочу%20рассчитать%20стоимость%20работ">WhatsApp</a>
+      <a href="tel:+996555123456">Позвонить</a>
+      <a href="#calculator">Расчет</a>
+    </nav>
+  </main>
+
+  <script>
+    const services = [
+      ["Диагностика и ремонт", "Компьютерная диагностика, ходовая, тормозная система, электрика и точечный ремонт без лишних работ.", "от 3 000", "1-2 часа", "Launch, Autel, Bosch", "https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=1400&q=85"],
+      ["Техническое обслуживание", "Регламентное ТО, масла, фильтры, жидкости, свечи, тормозные колодки и сезонная подготовка.", "от 5 000", "2-4 часа", "Motul, Shell, Mann, Mahle", "https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=1600&q=85"],
+      ["Полировка кузова", "Восстановительная и финишная полировка с замерами ЛКП, удалением голограмм и мелких рисок.", "от 25 000", "1-2 дня", "Rupes, Koch Chemie, Menzerna", "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=85"],
+      ["Химчистка салона", "Глубокая чистка ткани, кожи, пластика, потолка и багажника с бережной сушкой.", "от 18 000", "1 день", "Koch Chemie, Colourlock, экстрактор", "https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=1400&q=85"],
+      ["Керамическое покрытие", "Защитное покрытие для блеска, гидрофоба и более простой мойки после подготовки кузова.", "от 45 000", "1-2 дня", "Gtechniq, CarPro, Gyeon", "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=85"],
+      ["Оклейка полиуретановой пленкой", "Защита зон риска или полного кузова прозрачной PPF-пленкой с аккуратной подвороткой краев.", "от 80 000", "2-5 дней", "PPF 180-200 микрон, лекала", "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85"],
+      ["Тонировка", "Тонировка стекол, атермальные пленки и подбор светопропускаемости под задачу клиента.", "от 12 000", "3-5 часов", "Атермальная и тонировочная пленка", "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1400&q=85"],
+      ["Мойка и комплексный уход", "Двухфазная мойка, уход за дисками, пластиком, стеклами, резиной и быстрые защитные составы.", "от 4 000", "1-3 часа", "pH-neutral химия, защита", "https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=1400&q=85"]
+    ];
+
+    const serviceGrid = document.getElementById("serviceGrid");
+    serviceGrid.innerHTML = services.map(service => `
+      <article class="service-card">
+        <img src="${service[5]}" alt="${service[0]}">
+        <div>
+          <h3>${service[0]}</h3>
+          <p>${service[1]}</p>
+          <div class="service-meta"><span>${service[3]}</span><span>${service[4]}</span></div>
+          <div class="card-foot"><strong>${service[2]} сом</strong><a class="card-link" href="https://wa.me/996555123456?text=${encodeURIComponent("Салам, хочу рассчитать: " + service[0] + ". Авто: ")}">Рассчитать</a></div>
+        </div>
+      </article>
+    `).join("");
+
+    const projects = [
+      ["BMW X5", "Полировка", "2 дня", "Убрали голограммы, восстановили глубину черного цвета, нанесли керамику.", "https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1400&q=85"],
+      ["Mercedes-Benz GLE", "Оклейка пленкой", "4 дня", "Защитили капот, бампер, крылья, зеркала и зоны погрузки.", "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85"],
+      ["Toyota Camry", "Химчистка", "1 день", "Вернули салону чистый вид, удалили пятна и запахи после интенсивной эксплуатации.", "https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=1400&q=85"],
+      ["Porsche Cayenne", "Тонировка", "1 день", "Установили атермальную пленку с аккуратным краем и комфортом в жару.", "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1400&q=85"]
+    ];
+    const filters = ["Все", "Полировка", "Химчистка", "Оклейка пленкой", "Тонировка"];
+    let activeFilter = "Все";
+    const filtersEl = document.getElementById("filters");
+    const projectsEl = document.getElementById("projects");
+
+    function renderFilters() {
+      filtersEl.innerHTML = filters.map(filter => `<button class="${filter === activeFilter ? "active" : ""}" data-filter="${filter}">${filter}</button>`).join("");
+      filtersEl.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        renderFilters();
+        renderProjects();
+      }));
+    }
+
+    function renderProjects() {
+      const visible = activeFilter === "Все" ? projects : projects.filter(project => project[1] === activeFilter);
+      projectsEl.innerHTML = visible.map(project => `
+        <article class="project-card">
+          <img src="${project[4]}" alt="${project[0]}">
+          <div><span>${project[1]} • ${project[2]}</span><h3>${project[0]}</h3><p>${project[3]}</p></div>
+        </article>
+      `).join("");
+    }
+
+    renderFilters();
+    renderProjects();
+
+    document.getElementById("compareRange").addEventListener("input", event => {
+      document.getElementById("afterLayer").style.width = `${event.target.value}%`;
+    });
+
+    const carType = document.getElementById("carType");
+    const serviceType = document.getElementById("serviceType");
+    const conditionType = document.getElementById("conditionType");
+    const estimate = document.getElementById("estimate");
+
+    function updateEstimate() {
+      const base = serviceType.value === "ppf" ? 80000 : serviceType.value === "ceramic" ? 45000 : serviceType.value === "clean" ? 18000 : 25000;
+      const car = carType.value === "suv" ? 1.35 : carType.value === "premium" ? 1.7 : 1;
+      const condition = conditionType.value === "heavy" ? 1.35 : conditionType.value === "new" ? 0.9 : 1;
+      const value = Math.round((base * car * condition) / 1000) * 1000;
+      estimate.textContent = `Ориентир: от ${value.toLocaleString("ru-RU")} сом`;
+    }
+
+    [carType, serviceType, conditionType].forEach(input => input.addEventListener("change", updateEstimate));
+    updateEstimate();
+  </script>
+</body>
+</html>
