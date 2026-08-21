@@ -6,10 +6,10 @@ export const telegramHref = "https://t.me/monaco_care_kg";
 export const routeHref =
   "https://www.google.com/maps/search/?api=1&query=%D0%91%D0%B8%D1%88%D0%BA%D0%B5%D0%BA%2C%20%D1%83%D0%BB.%20%D0%A2%D0%BE%D0%BA%D1%82%D0%BE%D0%B3%D1%83%D0%BB%D0%B0%2C%20125";
 export const whatsappHref =
-  "https://wa.me/996555123456?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D1%80%D0%B0%D1%81%D1%81%D1%87%D0%B8%D1%82%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82";
+  "https://wa.me/996555123456?text=%D0%A1%D0%B0%D0%BB%D0%B0%D0%BC%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E";
 
 export function whatsappFor(topic: string) {
-  const text = encodeURIComponent(`Салам, хочу рассчитать: ${topic}. Авто: `);
+  const text = encodeURIComponent(`Салам, хочу консультацию по услуге: ${topic}. Авто: `);
   return `https://wa.me/996555123456?text=${text}`;
 }
 
@@ -32,7 +32,7 @@ export const services = [
   {
     slug: "diagnostika-i-remont",
     title: "Диагностика и ремонт",
-    price: "от 3 000",
+    price: "по запросу",
     duration: "1-2 часа",
     material: "Launch, Autel, Bosch, проверенные расходники",
     image: images.service,
@@ -43,7 +43,7 @@ export const services = [
   {
     slug: "tehnicheskoe-obsluzhivanie",
     title: "Техническое обслуживание",
-    price: "от 5 000",
+    price: "по запросу",
     duration: "2-4 часа",
     material: "Масла Motul/Shell/Mobil, фильтры Mann/Mahle",
     image: images.box,
@@ -54,7 +54,7 @@ export const services = [
   {
     slug: "polirovka-kuzova",
     title: "Полировка кузова",
-    price: "от 25 000",
+    price: "по запросу",
     duration: "1-2 дня",
     material: "Rupes, Koch Chemie, Menzerna, замер ЛКП",
     image: images.polish,
@@ -65,7 +65,7 @@ export const services = [
   {
     slug: "himchistka-salona",
     title: "Химчистка салона",
-    price: "от 18 000",
+    price: "по запросу",
     duration: "1 день",
     material: "Koch Chemie, Colourlock, Tornador, экстрактор",
     image: images.interior,
@@ -76,7 +76,7 @@ export const services = [
   {
     slug: "keramicheskoe-pokrytie",
     title: "Керамическое покрытие",
-    price: "от 45 000",
+    price: "по запросу",
     duration: "1-2 дня",
     material: "Gtechniq, CarPro, Gyeon, подготовка ЛКП",
     image: images.polish,
@@ -87,7 +87,7 @@ export const services = [
   {
     slug: "okleyka-poliuretanovoy-plenkoy",
     title: "Оклейка полиуретановой пленкой",
-    price: "от 80 000",
+    price: "по запросу",
     duration: "2-5 дней",
     material: "PPF 180-200 микрон, лекала, подворот краев",
     image: images.film,
@@ -98,7 +98,7 @@ export const services = [
   {
     slug: "tonirovka",
     title: "Тонировка",
-    price: "от 12 000",
+    price: "по запросу",
     duration: "3-5 часов",
     material: "Атермальная и тонировочная пленка",
     image: images.tint,
@@ -109,7 +109,7 @@ export const services = [
   {
     slug: "shumoizolyatsiya",
     title: "Шумоизоляция",
-    price: "от 60 000",
+    price: "по запросу",
     duration: "2-4 дня",
     material: "Вибро- и шумоизоляция Comfortmat/StP",
     image: images.interior,
@@ -120,7 +120,7 @@ export const services = [
   {
     slug: "vosstanovlenie-salona",
     title: "Ремонт и восстановление салона",
-    price: "от 15 000",
+    price: "по запросу",
     duration: "1-3 дня",
     material: "Кожа, винил, пластик, подбор цвета и фактуры",
     image: images.interior,
@@ -131,7 +131,7 @@ export const services = [
   {
     slug: "moyka-i-kompleksnyy-uhod",
     title: "Мойка и комплексный уход",
-    price: "от 4 000",
+    price: "по запросу",
     duration: "1-3 часа",
     material: "Двухфазная мойка, pH-neutral химия, защита",
     image: images.wash,
@@ -226,25 +226,25 @@ export const seoLandingPages = {
 export const packages = [
   {
     name: "Базовый уход",
-    price: "от 14 000",
+    price: "по запросу",
     duration: "1 день",
     items: ["Двухфазная мойка", "Уборка салона", "Очистка дисков", "Защита пластика"],
   },
   {
     name: "Комплексный детейлинг",
-    price: "от 65 000",
+    price: "по запросу",
     duration: "2-3 дня",
     items: ["Химчистка салона", "Полировка кузова", "Очистка ЛКП", "Быстрая защита"],
   },
   {
     name: "Защита кузова",
-    price: "от 120 000",
+    price: "по запросу",
     duration: "3-5 дней",
     items: ["Подготовка кузова", "PPF зоны риска", "Керамика", "Отчет по этапам"],
   },
   {
     name: "Premium",
-    price: "от 250 000",
+    price: "по запросу",
     duration: "5-7 дней",
     items: ["Полная оклейка PPF", "Керамика дисков и стекол", "Детейлинг салона", "12 месяцев гарантии"],
   },
@@ -284,7 +284,7 @@ export const projects = [
 export const reviews = [
   {
     name: "Алексей, BMW X5",
-    text: "Перед началом показали смету, в процессе присылали видео. Машину забрал без сюрпризов по цене и срокам.",
+    text: "Перед началом показали смету, в процессе присылали видео. Машину забрал без сюрпризов по условиям и срокам.",
   },
   {
     name: "Марина, Lexus RX",

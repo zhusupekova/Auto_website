@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${service.title} - цена ${service.price} сом`,
+    title: service.title,
     description: `${service.lead} ${service.details}`,
     openGraph: {
       title: service.title,
@@ -68,8 +68,8 @@ export default async function ServiceDetailPage({ params }: Props) {
             <div className="faq-block">
               <h3>Частые вопросы</h3>
               <details>
-                <summary>Почему цена указана “от”?</summary>
-                <p>Финальная стоимость зависит от класса автомобиля, состояния, выбранных материалов и объема работ. Смету согласуем до старта.</p>
+                <summary>Как формируется смета?</summary>
+                <p>Итоговые условия зависят от класса автомобиля, состояния, выбранных материалов и объема работ. Смету согласуем до старта.</p>
               </details>
               <details>
                 <summary>Можно ли отправить фото авто для оценки?</summary>
@@ -80,13 +80,13 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <p>Да. Работаем с автомобилями всех классов: от повседневных моделей до Lexus, Mercedes-Benz, BMW, Range Rover и Porsche.</p>
               </details>
             </div>
-            <a className="button primary" href={whatsappFor(service.title)}>Узнать точную стоимость</a>
+            <a className="button primary" href={whatsappFor(service.title)}>Узнать точные условия</a>
           </section>
           <aside className="simple-card">
             <img src={service.image} alt={service.title} />
-            <h3>Ориентир по цене</h3>
-            <strong>{service.price} сом</strong>
-            <p>Финальная стоимость зависит от класса авто, состояния и выбранных материалов.</p>
+            <h3>Условия</h3>
+            <strong>{service.price}</strong>
+            <p>Итоговые условия зависят от класса авто, состояния и выбранных материалов.</p>
           </aside>
         </div>
       </main>

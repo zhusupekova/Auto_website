@@ -9,7 +9,7 @@ export default function Nav() {
       </a>
       <nav aria-label="Основная навигация">
         <a href="/uslugi">Услуги</a>
-        <a href="/tseny">Цены</a>
+        <a href="/tseny">Пакеты</a>
         <a href="/raboty">Работы</a>
         <a href="/otzyvy">Отзывы</a>
         <a href="/o-kompanii">О компании</a>

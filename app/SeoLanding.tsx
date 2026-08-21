@@ -16,7 +16,7 @@ export function SeoLanding({ slug }: { slug: SeoSlug }) {
           <h1>{page.h1}</h1>
           <p>{page.lead}</p>
           <div className="hero-actions">
-            <a className="button primary" href={whatsappFor(page.service)}>Рассчитать стоимость</a>
+            <a className="button primary" href={whatsappFor(page.service)}>Получить консультацию</a>
             <a className="button secondary" href="/kontakty">Контакты и маршрут</a>
           </div>
         </section>
@@ -25,7 +25,7 @@ export function SeoLanding({ slug }: { slug: SeoSlug }) {
           <article className="simple-card">
             <h3>Что входит</h3>
             <p>{matchedService?.details ?? "Проводим осмотр, согласуем смету и сроки до начала работ."}</p>
-            <strong>{matchedService?.price ?? "от 3 000"} сом</strong>
+            <strong>{matchedService?.price ?? "по запросу"}</strong>
           </article>
           <article className="simple-card">
             <h3>Срок</h3>

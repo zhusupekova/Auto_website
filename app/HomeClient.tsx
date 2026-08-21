@@ -32,13 +32,6 @@ export default function HomeClient() {
     [filter],
   );
 
-  const estimate = useMemo(() => {
-    const base = quiz.service === "ppf" ? 80000 : quiz.service === "ceramic" ? 45000 : quiz.service === "clean" ? 18000 : 25000;
-    const car = quiz.car === "suv" ? 1.35 : quiz.car === "premium" ? 1.7 : 1;
-    const condition = quiz.condition === "heavy" ? 1.35 : quiz.condition === "new" ? 0.9 : 1;
-    return Math.round((base * car * condition) / 1000) * 1000;
-  }, [quiz]);
-
   return (
     <main>
       <header className="site-header">
@@ -48,7 +41,7 @@ export default function HomeClient() {
         </a>
         <nav aria-label="Основная навигация">
           <a href="/uslugi">Услуги</a>
-          <a href="/tseny">Цены</a>
+          <a href="/tseny">Пакеты</a>
           <a href="/raboty">Работы</a>
           <a href="/otzyvy">Отзывы</a>
           <a href="/kontakty">Контакты</a>
@@ -64,7 +57,7 @@ export default function HomeClient() {
           <p className="hero-copy">Ремонт, обслуживание, защита кузова и премиальный уход за автомобилем в Бишкеке</p>
           <div className="hero-actions">
             <a className="button primary" href={whatsappHref}>Записаться в WhatsApp</a>
-            <a className="button secondary" href="#calculator">Рассчитать стоимость</a>
+            <a className="button secondary" href="#calculator">Получить консультацию</a>
             <a className="button ghost" href={`tel:${phone.replace(/[^+\d]/g, "")}`}>Позвонить {phone}</a>
           </div>
           <div className="hero-note">
@@ -103,7 +96,7 @@ export default function HomeClient() {
                   <span>{service.material}</span>
                 </div>
                 <div className="card-foot">
-                  <strong>{service.price} сом</strong>
+                  <strong>{service.price}</strong>
                   <a href={whatsappFor(service.title)}>Рассчитать</a>
                 </div>
                 <a className="details-link" href={`/uslugi/${service.slug}`}>Подробнее об услуге</a>
@@ -159,7 +152,7 @@ export default function HomeClient() {
               <h3>{pack.name}</h3>
               <p>{pack.duration}</p>
               <ul>{pack.items.map((item) => <li key={item}>{item}</li>)}</ul>
-              <strong>{pack.price} сом</strong>
+              <strong>{pack.price}</strong>
               <a className="button primary" href={whatsappFor(pack.name)}>Выбрать пакет</a>
             </article>
           ))}
@@ -267,7 +260,7 @@ export default function HomeClient() {
       <section className="calculator" id="calculator">
         <div>
           <p className="eyebrow">Онлайн-запись</p>
-          <h2>Рассчитать стоимость и записаться</h2>
+          <h2>Получить консультацию и записаться</h2>
           <p>Оставьте данные или напишите в WhatsApp. Перед началом работ согласуем смету и сроки.</p>
           <div className="quiz-box">
             <label>Автомобиль
@@ -292,7 +285,7 @@ export default function HomeClient() {
                 <option value="heavy">Сложное</option>
               </select>
             </label>
-            <strong>Ориентир: от {estimate.toLocaleString("ru-RU")} сом</strong>
+            <strong>Ориентир подготовим после осмотра</strong>
           </div>
         </div>
         <form className="lead-form">

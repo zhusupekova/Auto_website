@@ -23,7 +23,7 @@ export default function ServicesPage() {
               <p>{service.lead}</p>
               <p><strong>Срок:</strong> {service.duration}</p>
               <p><strong>Материалы:</strong> {service.material}</p>
-              <strong>{service.price} сом</strong>
+              <strong>{service.price}</strong>
               <p><a href={`/uslugi/${service.slug}`}>Подробнее</a> · <a href={whatsappFor(service.title)}>WhatsApp</a></p>
             </article>
           ))}
